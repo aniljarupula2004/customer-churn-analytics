@@ -1,66 +1,47 @@
-# Customer Churn Analytics
+# Customer Churn Analytics & Prediction
 
-An end-to-end customer churn analytics project that combines exploratory data analysis, data cleaning, machine learning, and an interactive Streamlit dashboard to understand customer churn patterns.
+An end-to-end data analytics and machine learning project that analyzes customer churn, identifies high-risk customer segments, and presents actionable business insights through an interactive dashboard.
 
 ## Project Overview
 
-Customer churn occurs when customers stop using a company's services. This project analyzes customer data to identify churn patterns, evaluate machine learning models, and generate insights that can support customer retention strategies.
+Customer churn occurs when customers discontinue a service. This project uses the IBM Telco Customer Churn dataset to explore churn patterns, compare machine learning models, and identify customer segments that may benefit from retention strategies.
 
 ## Key Features
 
-- **Data Analysis:** Explore customer demographics, tenure, contract types, and monthly charges.
-- **Data Cleaning:** Prepare customer data for analysis and machine learning.
-- **Machine Learning:** Train and compare Logistic Regression and Random Forest classification models.
-- **Model Evaluation:** Evaluate performance using accuracy, precision, recall, F1-score, and ROC-AUC.
-- **Data Visualization:** Generate charts showing churn distributions and relationships between customer characteristics and churn.
-- **Interactive Dashboard:** Explore churn analytics through a Streamlit application.
-- **Business Insights:** Summarize findings to support data-driven retention decisions.
+- **Data Analysis:** Explore customer demographics, service usage, contracts, tenure, and monthly charges.
+- **SQL Analytics:** Analyze churn rates by contract type, internet service, and tenure group.
+- **Machine Learning:** Train and compare Logistic Regression and Random Forest classifiers.
+- **Interactive Dashboard:** Explore churn KPIs and segment-level visualizations using Streamlit.
+- **Business Insights:** Translate analytical findings into practical customer-retention recommendations.
 
-## Technologies Used
+## Technology Stack
 
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- Matplotlib and Seaborn
-- Streamlit
-- SQL
+Python · Pandas · NumPy · DuckDB · Scikit-learn · Streamlit · Plotly · Matplotlib · Seaborn
 
-## Project Structure
+## Key Findings
 
-```text
-customer-churn-analytics/
-├── dashboard.py
-├── train_model.py
-├── compare_models.py
-├── evaluate_model.py
-├── check_data.py
-├── clean_data.py
-├── eda.py
-├── sql_analysis.py
-├── business_insights.md
-├── README.md
-├── Telco-Customer-Churn.csv
-├── cleaned_customer_churn.csv
-├── churn_model.joblib
-├── model_comparison.csv
-├── model_metrics.csv
-└── outputs and visualization files
-```
+- Overall customer churn rate: **26.54%**
+- Month-to-month contract churn rate: **42.71%**
+- One-year contract churn rate: **11.27%**
+- Two-year contract churn rate: **2.83%**
+- Churn among customers with 12 months or less of tenure: **47.44%**
+- Fiber-optic customer churn rate: **41.89%**
 
-*Note: The structure above summarizes the main project components; filenames may vary slightly in your repository.*
+These findings indicate that month-to-month contracts and shorter customer tenure are associated with higher churn rates.
 
 ## Model Performance
 
-The models are evaluated using multiple classification metrics to compare predictive performance.
+| Metric | Logistic Regression | Random Forest |
+|---|---:|---:|
+| Accuracy | 80.55% | 78.28% |
+| Precision | 65.72% | 61.89% |
+| Recall | 55.88% | 47.33% |
+| F1-score | 60.40% | 53.64% |
+| ROC-AUC | 0.8421 | 0.8232 |
 
-| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
-|---|---:|---:|---:|---:|---:|
-| Logistic Regression | 80.55% | 65.72% | 55.88% | 60.40% | 0.8421 |
-| Random Forest | 78.28% | 61.89% | 47.33% | 53.64% | 0.8232 |
+Logistic Regression performed better than Random Forest across the five reported metrics in this experiment.
 
-In the evaluated results, Logistic Regression performed better than Random Forest across the reported metrics. These results provide a baseline for further model improvement.
-
-## Installation and Usage
+## Run Locally
 
 ### 1. Clone the repository
 
@@ -72,30 +53,34 @@ cd customer-churn-analytics
 ### 2. Install dependencies
 
 ```bash
-python -m pip install pandas numpy scikit-learn matplotlib seaborn streamlit joblib
+python -m pip install pandas numpy matplotlib seaborn scikit-learn duckdb streamlit plotly joblib
 ```
 
-Install any additional dependencies required by the project scripts.
-
-### 3. Run the dashboard
+### 3. Launch the dashboard
 
 ```bash
 python -m streamlit run dashboard.py
 ```
 
-Open the local URL displayed in your terminal to access the dashboard.
+Open the local URL displayed in your terminal, usually `http://localhost:8501`.
 
-## Business Value
+## Business Recommendations
 
-The analysis can help businesses understand which customer groups are more likely to churn, examine factors associated with churn, and prioritize customer retention efforts.
+1. Evaluate retention offers for month-to-month customers.
+2. Improve onboarding and customer support during the first year.
+3. Investigate pricing, service quality, and support issues associated with fiber-optic customers.
+4. Test retention initiatives and measure their impact before scaling them.
 
-## Future Improvements
+## Limitations
 
-- Improve recall for customers likely to churn.
-- Perform hyperparameter tuning and cross-validation.
-- Add model explainability and feature importance analysis.
-- Develop more targeted customer retention recommendations.
-- Deploy the dashboard for online access.
+- Observed relationships do not establish causation.
+- Model performance depends on the dataset and evaluation method.
+- The model should be validated and improved before operational deployment.
+- Proposed retention actions require testing before their effectiveness can be established.
+
+## Dataset
+
+IBM Telco Customer Churn dataset, containing customer account, service, billing, and churn information.
 
 ## Author
 
