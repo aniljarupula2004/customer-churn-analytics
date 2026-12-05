@@ -87,3 +87,17 @@ IBM Telco Customer Churn dataset, containing customer account, service, billing,
 **Anil Jarupula**
 
 GitHub: [aniljarupula2004](https://github.com/aniljarupula2004)
+
+## Visualizations
+
+### Customer Churn Distribution
+![Customer Churn Distribution](churn_distribution.png)
+
+### Churn by Contract Type
+![Churn by Contract Type](churn_by_contract.png)
+
+### Monthly Charges by Churn
+![Monthly Charges by Churn](monthly_charges_by_churn.png)
+
+### Tenure by Churn
+![Tenure by Churn](tenure_by_churn.png)
